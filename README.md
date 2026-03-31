@@ -70,8 +70,8 @@ outputs/
 
 ```bash
 # 克隆仓库
-git clone https://github.com/yourusername/RL-Algorithms-Implementation.git
-cd RL-Algorithms-Implementation
+git clone https://github.com/21661/reinforcement-learning-course.git
+cd reinforcement-learning-course
 
 # 安装依赖
 pip install torch numpy matplotlib tqdm
