@@ -47,6 +47,7 @@ docs/
 opencode.json
 *.md
 !README.md
+!ALGORITHMS_GUIDE.md
 
 # Backup files
 *.bak

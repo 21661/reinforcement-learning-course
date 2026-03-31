@@ -2,7 +2,7 @@
 
 [![Python 3.8+](https://img.shields.io/badge/python-3.8+-blue.svg)](https://www.python.org/downloads/)
 [![PyTorch](https://img.shields.io/badge/PyTorch-2.0+-ee4c2c.svg)](https://pytorch.org/)
-[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
+
 
 本项目是对西湖大学赵世钰教授强化学习课程的完整复现与实现，涵盖了从基础的动态规划到深度强化学习的各类经典算法。所有算法均在网格世界（GridWorld）环境中实现和验证，提供了清晰的可视化结果和详细的中文注释。
 
