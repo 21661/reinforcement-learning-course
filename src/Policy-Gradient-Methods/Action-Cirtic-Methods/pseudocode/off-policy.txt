@@ -1,0 +1,11 @@
+Initialization:Agiven behavior policy (als). A target policy (als,Oo)where Oo is the initial parameter vector. A value function v(s,wo) wherewo is the initial parameter vector.
+Aim: Search for an optimal policy by maximizing J(0).
+At time step t in each episode, do
+Generate at following (st) and then observe rt+1, st+1.
+TD error (advantage function):
+S)
+St=rt+1+yu(st+1,wt)-v(st,wt)Critic (value update):
+Wt+I=wt+awI(atlstt8twu(St,Wt)
+B(atlst)
+Actor (policy update):
+A1+1=02+a0l:280In1(a18,6)

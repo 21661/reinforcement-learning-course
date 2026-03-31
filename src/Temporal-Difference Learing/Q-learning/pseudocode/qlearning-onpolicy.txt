@@ -1,0 +1,11 @@
+Since Q-learning is off-policy, it can be implemented in an either off-policy oron-policy fashion.
+Pseudocode:Policy searching by Q-learning (on-policy version)
+For each episode, do
+If the current st is not the target state, do
+Collect the experience (st, at, rt+1, st+1): In particular, take action at
+following Tt(st), generate rt+1, st+1
+Update q-value:
+=q(st,al) -at(si,a1)q(st,a1) -lrt+1+dt+1(st,at)
+Ymaxaqt(st+1,a)]Update policy:
+Tt+1(alst)=1-f(A|-1)if a=argmaxagt+1(st,a)it+1(alst)=a otherwise
+See the book for more detailed pseudocode.

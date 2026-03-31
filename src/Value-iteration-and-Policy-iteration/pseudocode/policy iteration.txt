@@ -1,0 +1,15 @@
+Pseudocode: Policy iteration algorithm
+Initialization: The probability model p(r|s, a) and p(s'|s, a) for all (s, a) areknown. Initial guess 7o.
+Aim: Search for the optimal state value and an optimal policy.
+While the policy has not converged, for the kth iteration, do
+Policy evaluation:
+Initialization: an arbitrary initial guess vfh
+While vnh has not converged, for the jith iteration, do
+For every state s E S, do
+6+2>(8)=2a(a18)|Ep(r8,(a)r+x艺。P(818,0)00(8门]Policy improvement:
+For every state s E S, do
+For every action a E A(s), do
+qr(s,a)=Erp(rls,a)r+rEp(s'|s,a)unk(s')
+a%.(s)=argmaxa Is(s,a)
+)
+Tk+1(als)=1if a=a%, and k+1(a|s)=0otherwise

@@ -1,0 +1,8 @@
+Initialization: A given behavior policy (als). A deterministic target policy/(s,0o) where Oo is the initial parameter vector. A value function v(s,wo)where wo is the initial parameter vector.
+Aim: Search for an optimal policy by maximizing J(0).
+At time step t in each episode, do
+Generate at following  and then observe rt+1, st+1.
+TD error:
+8t=rt+1+rq(st+1,M(st+1,Ot),wt) -q(st, at,wt)Critic (value update):
+Wt+1 =wt f awotVwg(st, at, wt)Actor (policy update):
+Ot+1=Ot+aoo(st,Ot)(aq(st,a,wt+1))la=m(st)

@@ -1,0 +1,12 @@
+name: rl-grid
+channels:
+  - pytorch
+  - conda-forge
+  - defaults
+dependencies:
+  - python=3.12
+  - numpy>=1.26
+  - matplotlib>=3.8
+  - tqdm>=4.66
+  - pytorch::pytorch>=2.2
+  - pip

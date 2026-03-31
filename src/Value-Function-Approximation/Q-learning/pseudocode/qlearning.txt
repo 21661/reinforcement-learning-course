@@ -1,0 +1,20 @@
+Q-learning with function approximation
+Pseudocode:Q-learning with function approximation (on-policy version)
+Initialization:Initial parameter vector wo.Initial policy To.Small e >0.
+Aim:Search a good policy that can lead the agent to the target from an initial
+state-action pair (so,ao).
+For each episode,do
+If the current st is not the target state,do
+Take action at following Tt(st),and generate rt+1,st+1
+Value update(parameter update):
+Wt+1
+=
+wt at rt+1 +y max g(8t+1,a,wt)
+a∈A(st+1)
+G(st,at,wt)Vwq(st,at,wt)
+Policy update:
+Tt+1(alst)
+=1-aA(s训-1）ifa
+arg maxaEA(st)(st,a,Wt+1)
+t+1(alst)=i)otherwise
+Q

@@ -1,0 +1,4 @@
+Aim:Search for an optimal policy by maximizing J(0).At time step t in each episode, do
+Generate at following (a|st, Ot), observe rt+1, st+1, and thengenerate at+1 following (a|st+1, Ot).Critic (value update):
+Wt + awrt+1 + Yq(st+1,at+1,Wt) -wt+1q(st, at, wt)]Vwq(st, at, wt)Actor (policy update):
+Ot+1 =Ot+ ae VeIn(atlst, Ot)q(st, at, wt+1)

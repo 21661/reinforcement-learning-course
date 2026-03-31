@@ -1,0 +1,11 @@
+Pseudocode: MC Exploring Starts (a sample-efficient variant of MC Basic)
+Initialization: Initial guess o.
+Aim: Search for an optimal policy.
+For each episode, do
+Episode generation: Randomly select a starting state-action pair (so, ao) and ensurethat all pairs can be possibly selected. Following the current policy, generate an episodeof length T:s0,a0,71,...,sr-1,ar-1,rrPolicy evaluation and policy improvement:
+Initialization: g - O
+For each step of the episode, t=T-1,T-2,...,0, do
+gYg+rt+1
+Use the first-visit strategy:
+If (st, at) does not appear in (so, ao, s1, a1,..., st-1, at-1), thenReturns(st, at) -- Returns(st, at) t g
+q(st, at) = average(Returns(st, at))(alst)=1 if a= argmaxa q(st,a)

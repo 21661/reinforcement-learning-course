@@ -1,0 +1,17 @@
+Pseudocode: Truncated policy iteration algorithm
+Initialization: The probability model p(r|s, a.) and p(s'|s, a) for all (s, a) are known. Initial
+guess To
+Aim: Search for the optimal state value and an optimal policy.
+While the policy has not converged, for the kth iteration, do
+Policy evaluation:
+Initialization: select the initial guess as v))= vk--1. The maximum iteration is set to
+be jtruncate.
+Whilej<jtruncate, do
+For every state s E S, doof+1)(s)=2a(a1s)[E,p(rs,a)r+y2。p(s'1s,a)o0.)(8)]Set Uk = v(jitruncate)
+Policy improvement:
+For every state s E S, do
+For every action a E A(s), do
+qk(s,a)=Zrp(rls,a)r+yZsp(s'|s,a)vk(s)
+S)
+a(s)=argmaxa k(s,a)
+Tk+1(als)=1if a=a%, and k+1(als)= 0otherwise

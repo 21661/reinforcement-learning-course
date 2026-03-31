@@ -1,0 +1,13 @@
+Value iteration algorithm Pseudocode
+DProcedure summary: V
+Uk(s)gk(s, a)> greedy policy k+1 as) new value Uk+1= max gk(s, a)
+a
+Pseudocode: Value iteration algorithm
+Initialization: The probability model p(rs, a) and p(s'|s, a) for all (s, a) are known. Initial guess vo.
+Aim: Search the optimal state value and an optimal policy solving the Bellman optimality equation.
+While vk has not converged in the sense that yk -vk-1 is greater than a predefined small threshold, for the kth iteration, do
+For every state sE S, do For every action a E A(s), do
+q- -value:q(s,a)=∑-p(s,a)+Ep(s,a)k(s)
+Maximum action value: a(s)= arg maxa qk(a, s)
+Policy update:k+1(a|s)=1 if a=a,and +1(a|s)=0 otherwise16人正在看
+Value update: vk+1(s)=maxa qk(a,s)

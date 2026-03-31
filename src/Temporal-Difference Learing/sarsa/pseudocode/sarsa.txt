@@ -1,0 +1,11 @@
+Sarsa - Implementation
+The ultimate goal of RL is to find optimal policies.
+To do that, we can combine Sarsa with a policy improvement stepThe combined algorithm is also called Sarsa.
+Pseudocode: Policy searching by Sarsa
+For each episode, do
+If the current st is not the target state, do
+Collect the experience (st, at, rt+1, st+1, at+1): In particular, take ac-tion at following Tt(st), generate rt+1, st+1, and then take action at+1following t(st+1).
+Update q-value:
+qt+1(st, at) = qt(st, at) - at(st, at) qt(st,at) - [rt+1 t
+Yqt (st+1,at+1)]Update policy:
+t+1(alst)=1-f(|A|-1)if a=argmaxagt+1(st,a)it+1(alst)=a otherwise

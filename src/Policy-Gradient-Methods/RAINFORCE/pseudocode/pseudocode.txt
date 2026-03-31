@@ -1,0 +1,8 @@
+Pseudocode: Policy Gradient by Monte Carlo(REINFORCE)
+Initialization: A parameterized function (a|s,0), y E(O, 1), and a> 0.
+Aim:Search for an optimal policy maximizing J(0).
+For the kth iteration, do
+Select so and generate an episode following w(Or). Suppose theepisodeis {so,ao,r1,..., sr-1,ar-1,rT}.Fort=0,1,...,T-1,do
+Value update: gt(St, at) =h=t+1 Yb-t-1r%
+Policy update: Ot+1 = Ot + aVe In(at|st,Ot)qt(st,at)
+0k=0r

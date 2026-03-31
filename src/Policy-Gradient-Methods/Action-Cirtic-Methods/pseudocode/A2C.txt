@@ -1,0 +1,9 @@
+Advantage actor-critic (A2C) or TD actor-critic
+Aim: Search for an optimal policy by maximizing J(0).
+At time step t in each episode, do
+Generate at following (a|st,Ot) and then observe rt+1, st+1.TD error (advantage function):
+dt=rt+1+yu(st+1,wt)-v(st,wt)
+Critic (value update):
+wt+I=wtfawotVwu(st,wt)
+Actor (policy update):
+Ot+1=Ot+aeStVeIn(at|st,Ot)

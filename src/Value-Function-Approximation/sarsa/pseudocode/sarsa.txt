@@ -1,0 +1,20 @@
+Sarsa with function approximation
+To search for optimal policies,we can combine policy evaluation and
+policy improvement.
+Pseudocode:Sarsa with function approximation
+Aim:Search a policy that can lead the agent to the target from an initial state-
+action pair (so,ao).
+For each episode,do
+If the current st is not the target state,do
+Take action at following t(st),generate rt+1,st+1,and then take
+action at+1 following tt(st+1)
+Value update (parameter update):
+Wt+1
+wt at rt+1+yq(8t+1,at+1,wt)
+G(st,at,wt)Vwg(st,at,wt)
+Policy update:
+πt+1(ast)
+=1-48A(s川-1)ifa
+arg maxaeA(st)q(st,a,Wt+1)
+πt+1(alst)=A(8
+otherwise
