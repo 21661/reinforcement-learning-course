@@ -17,6 +17,7 @@ class GridWorld:
         reward_obstacle: 试图进入障碍物时的奖励，默认 -1.0
         reward_step: 普通移动的奖励，默认 0.0
         slip_prob: 滑动概率，取值 [0.0, 1.0]，0.0 表示确定性环境，默认 0.0
+        obstacle_impassable: 障碍物是否不可穿越，True 时碰到障碍物原地不动，默认 False
     """
 
     def __init__(
@@ -30,7 +31,8 @@ class GridWorld:
         reward_goal=1.0,
         reward_obstacle=-1.0,
         reward_step=0.0,
-        slip_prob=0.0,          # 新增：滑动概率，0.0 表示确定性环境
+        slip_prob=0.0,
+        obstacle_impassable=False,
     ):
         self.rows = rows
         self.cols = cols
@@ -43,6 +45,7 @@ class GridWorld:
         self.reward_step = reward_step
         assert 0.0 <= slip_prob <= 1.0, f"slip_prob 必须在 [0, 1] 范围内，当前值：{slip_prob}"
         self.slip_prob = slip_prob
+        self.obstacle_impassable = obstacle_impassable
 
         # 动作：上、下、左、右
         self.actions = [(-1, 0), (1, 0), (0, -1), (0, 1)]
@@ -71,8 +74,10 @@ class GridWorld:
         if (next_row, next_col) == self.goal:
             return (next_row, next_col), self.reward_goal
 
-        # 碰障碍物：可以穿越，但获得惩罚奖励
+        # 碰障碍物：不可穿越时原地不动，可穿越时进入但获得惩罚奖励
         if (next_row, next_col) in self.obstacles:
+            if self.obstacle_impassable:
+                return state, self.reward_obstacle
             return (next_row, next_col), self.reward_obstacle
 
         # 普通移动

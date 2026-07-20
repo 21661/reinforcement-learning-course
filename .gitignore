@@ -62,3 +62,15 @@ opencode.json
 
 # OS
 Thumbs.db
+
+# Node
+node_modules/
+frontend/dist/
+frontend/src/assets/
+
+# Screenshots (root level only, allow in screenshots/)
+*.png
+!screenshots/*.png
+*.jpg
+!screenshots/*.jpg
+*.jpeg

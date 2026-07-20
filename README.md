@@ -24,7 +24,26 @@
 
 ## 🎯 项目特色
 
-### 1. 模块化设计
+### 1. Web 在线训练平台（NEW）
+
+项目提供了完整的 Web 前端界面，支持在线交互训练：
+
+- **环境配置面板**：可视化配置网格大小、障碍物布局，支持预设迷宫模板（开关式，每次随机生成）
+- **交互式障碍物编辑**：直接点击网格放置/移除障碍物，起点和终点不可放置
+- **路径合法性验证**：BFS 自动检测是否存在从起点到终点的可行路径，防止无效配置
+- **6 种算法可选**：值迭代、策略迭代、截断策略迭代、Sarsa、Q-Learning、MC Exploring Starts
+- **实时训练看板**：WebSocket 实时推送训练进度、策略热力图、回报曲线和收敛曲线
+- **可折叠面板**：环境配置、算法选择、超参数、高级选项均支持折叠
+
+![界面展示](screenshots/overview.png)
+
+```
+启动方式：
+  终端 1: cd backend && python main.py     # 后端 :8000
+  终端 2: cd frontend && npm run dev       # 前端 :5173
+```
+
+### 2. 模块化设计
 项目采用高度模块化的架构，将通用功能抽象为独立模块：
 - **特征工程模块**：统一的状态特征提取
 - **策略选择模块**：贪心策略、ε-greedy 策略等
@@ -32,7 +51,7 @@
 - **评估指标模块**：滑动平均、策略变化统计等
 - **环境配置模块**：预定义的网格环境配置
 
-### 2. 统一的输出管理
+### 3. 统一的输出管理
 所有算法的训练结果统一保存到 `outputs/` 目录，按算法类别组织：
 ```
 outputs/
@@ -43,13 +62,13 @@ outputs/
 └── Policy-Gradient-Methods/
 ```
 
-### 3. 可穿越障碍物设计
-与传统实现不同，本项目中的障碍物是**可穿越的**，但会给予负奖励惩罚。这种设计：
+### 4. 可穿越障碍物设计
+与传统实现不同，本项目中的障碍物默认**可穿越**但会给予负奖励惩罚；同时支持**不可穿越模式**（选中后碰到障碍物原地不动）。这种设计：
 - 更符合真实场景（如泥泞地形、收费路段）
 - 增加了策略学习的复杂度
 - 提供了更丰富的探索空间
 
-### 4. 丰富的可视化
+### 5. 丰富的可视化
 每个算法都提供 2×2 的可视化结果图：
 - **策略热力图**：显示最终策略和状态值函数
 - **训练回报曲线**：展示学习过程和收敛情况
@@ -65,6 +84,7 @@ outputs/
 - NumPy
 - Matplotlib
 - tqdm
+- Node.js 18+（Web 前端）
 
 ### 安装依赖
 
@@ -73,11 +93,31 @@ outputs/
 git clone https://github.com/21661/reinforcement-learning-course.git
 cd reinforcement-learning-course
 
-# 安装依赖
+# Python 依赖
 pip install torch numpy matplotlib tqdm
+
+# 后端依赖
+cd backend && pip install -r requirements.txt && cd ..
+
+# 前端依赖
+cd frontend && npm install && cd ..
 ```
 
 ### 运行示例
+
+**Web 前端（推荐）：**
+
+```bash
+# 终端 1：启动后端
+cd backend && python main.py
+
+# 终端 2：启动前端
+cd frontend && npm run dev
+```
+
+打开浏览器访问 **http://localhost:5173** ，在左侧面板选择算法、配置环境参数，点击"保存配置"后即可"开始训练"。右侧实时显示策略热力图和训练回报曲线。
+
+**命令行运行：**
 
 ```bash
 # 运行 DPG 算法
@@ -137,15 +177,30 @@ python src/Value-Function-Approximation/deep-Q-learning/deep_q_learning.py
 
 ```
 RL-Algorithms-Implementation/
+├── backend/                                 # Web 后端（FastAPI + WebSocket）
+│   ├── main.py                              #   训练 API + WebSocket 端点
+│   ├── trainer.py                           #   6 种算法生成器适配
+│   └── requirements.txt
+│
+├── frontend/                                # Web 前端（React + Vite + TypeScript）
+│   └── src/
+│       ├── App.tsx                           #   主页面（三栏布局）
+│       ├── types.ts                          #   TypeScript 类型
+│       ├── hooks/useWebSocket.ts             #   WebSocket 连接管理
+│       └── components/
+│           ├── ConfigPanel.tsx               #   环境配置 + 算法选择 + 超参数
+│           ├── GridWorldView.tsx             #   网格热力图 + 可点击编辑障碍物
+│           └── TrainingDashboard.tsx         #   回报曲线 + 收敛曲线 + 进度条
+│
 ├── src/
-│   ├── rl_utils/                          # 统一工具模块
-│   │   ├── grid_world.py                  # 网格世界环境
-│   │   ├── visualize.py                   # 可视化工具
-│   │   ├── features.py                    # 特征工程
-│   │   ├── policies.py                    # 策略选择
-│   │   ├── networks.py                    # 神经网络
-│   │   ├── metrics.py                     # 评估指标
-│   │   └── configs.py                     # 环境配置
+│   ├── rl_utils/                            # 统一工具模块
+│   │   ├── grid_world.py                    # 网格世界环境（支持不可穿越模式）
+│   │   ├── visualize.py                     # 可视化工具
+│   │   ├── features.py                      # 特征工程
+│   │   ├── policies.py                      # 策略选择
+│   │   ├── networks.py                      # 神经网络
+│   │   ├── metrics.py                       # 评估指标
+│   │   └── configs.py                       # 环境配置
 │   │
 │   ├── Value-iteration-and-Policy-iteration/
 │   ├── Monte-Carlo-Learing/
@@ -153,8 +208,8 @@ RL-Algorithms-Implementation/
 │   ├── Value-Function-Approximation/
 │   └── Policy-Gradient-Methods/
 │
-├── outputs/                                # 训练结果输出
-├── scripts/                                # 工具脚本
+├── outputs/                                 # 训练结果输出
+├── scripts/                                 # 工具脚本
 └── README.md
 ```
 
@@ -218,9 +273,17 @@ smoothed = moving_average(returns, window_size=200)
 ### 网格世界环境
 
 - **可配置的网格大小**：支持任意大小的网格
-- **灵活的障碍物设置**：可穿越但有惩罚
+- **灵活的障碍物设置**：默认可穿越但有惩罚，支持切换为不可穿越模式（`obstacle_impassable=True`）
 - **随机性支持**：可配置的滑动概率（slip_prob）
 - **自定义奖励函数**：支持设置不同的奖励值
+
+### Web 在线训练平台
+
+- **FastAPI 后端**：REST API + WebSocket 实时推送训练进度
+- **React 前端**：TypeScript + Vite + Tailwind CSS + Recharts
+- **交互式障碍物编辑**：点击网格直接放置/移除障碍物
+- **路径验证**：BFS 检查起点到终点的可达性
+- **实时可视化**：策略热力图、回报曲线、收敛曲线
 
 ### 可视化工具
 
@@ -275,6 +338,15 @@ smoothed = moving_average(returns, window_size=200)
 - 更新相关文档
 
 ## 📝 更新日志
+
+### v1.1.0 (2026-07-20)
+
+- ✅ 新增 Web 在线训练平台（FastAPI 后端 + React 前端）
+- ✅ WebSocket 实时推送训练进度、策略热力图、回报曲线
+- ✅ 交互式障碍物编辑（点击网格放置/移除）
+- ✅ 路径合法性 BFS 验证
+- ✅ 环境支持不可穿越障碍物模式（`obstacle_impassable`）
+- ✅ 可折叠配置面板（算法选择、超参数、高级选项）
 
 ### v1.0.0 (2026-03-31)
 
