@@ -7,10 +7,16 @@ interface GridWorldViewProps {
   values?: number[][];
   policy?: number[][];
   title?: string;
-  /** 是否允许点击切换障碍物 */
+  /** 是否允许编辑 */
   editable?: boolean;
+  /** 编辑模式：obstacle | start | goal */
+  editMode?: 'obstacle' | 'start' | 'goal';
   /** 障碍物变化回调，参数为 (row, col) */
   onToggleObstacle?: (row: number, col: number) => void;
+  /** 移动起点回调 */
+  onMoveStart?: (row: number, col: number) => void;
+  /** 移动终点回调 */
+  onMoveGoal?: (row: number, col: number) => void;
 }
 
 /** 网格世界可视化组件 —— 热力图叠加策略箭头，支持点击编辑障碍物 */
@@ -20,7 +26,10 @@ export default function GridWorldView({
   policy,
   title,
   editable = false,
+  editMode = 'obstacle',
   onToggleObstacle,
+  onMoveStart,
+  onMoveGoal,
 }: GridWorldViewProps) {
   const { rows, cols, start, goal, obstacles } = env;
   const obsSet = useMemo(
@@ -50,12 +59,25 @@ export default function GridWorldView({
   /** 处理单元格点击 */
   const handleCellClick = useCallback(
     (r: number, c: number) => {
-      if (!editable || !onToggleObstacle) return;
-      // 起点和终点不可放置障碍物
-      if ((r === start[0] && c === start[1]) || (r === goal[0] && c === goal[1])) return;
-      onToggleObstacle(r, c);
+      if (!editable) return;
+      const isGoal = r === goal[0] && c === goal[1];
+      const isStart = r === start[0] && c === start[1];
+
+      if (editMode === 'start') {
+        // 不能放在终点上
+        if (isGoal) return;
+        onMoveStart?.(r, c);
+      } else if (editMode === 'goal') {
+        // 不能放在起点上
+        if (isStart) return;
+        onMoveGoal?.(r, c);
+      } else {
+        // 障碍物模式：起点和终点不可放置障碍物
+        if (isStart || isGoal) return;
+        onToggleObstacle?.(r, c);
+      }
     },
-    [editable, onToggleObstacle, start, goal]
+    [editable, editMode, onToggleObstacle, onMoveStart, onMoveGoal, start, goal]
   );
 
   return (
@@ -63,7 +85,13 @@ export default function GridWorldView({
       {title && <h3 className="text-sm font-bold text-gray-700 mb-3">{title}</h3>}
 
       {editable && (
-        <p className="text-xs text-gray-400 mb-2">点击格子切换障碍物（起点S/终点G 不可放置）</p>
+        <p className="text-xs text-gray-400 mb-2">
+          {editMode === 'obstacle'
+            ? '点击格子切换障碍物（起点S/终点G 不可放置）'
+            : editMode === 'start'
+            ? '点击格子移动起点 S（不能放在终点上）'
+            : '点击格子移动终点 G（不能放在起点上）'}
+        </p>
       )}
 
       <div
@@ -81,7 +109,8 @@ export default function GridWorldView({
             const isObs = obsSet.has(`${r},${c}`);
             const act = policy?.[r]?.[c];
             const isSpecial = isGoal || isStart;
-            const canEdit = editable && !isSpecial;
+            // 除不可编辑的（障碍物模式下起点/终点不可点）外均可点击
+            const canEdit = editable && !(editMode === 'obstacle' && isSpecial);
 
             // 背景色
             let bg: string;
@@ -110,11 +139,15 @@ export default function GridWorldView({
                   cursor: canEdit ? 'pointer' : undefined,
                 }}
                 title={
-                  canEdit
-                    ? isObs
-                      ? `点击移除障碍物 (${r}, ${c})`
-                      : `点击放置障碍物 (${r}, ${c})`
-                    : undefined
+                  !canEdit
+                    ? (isSpecial ? '起点/终点仅可在「移动起点/终点」模式下修改' : undefined)
+                    : editMode === 'start'
+                    ? `点击设为新起点 (${r}, ${c})`
+                    : editMode === 'goal'
+                    ? `点击设为新终点 (${r}, ${c})`
+                    : isObs
+                    ? `点击移除障碍物 (${r}, ${c})`
+                    : `点击放置障碍物 (${r}, ${c})`
                 }
               >
                 {/* 可编辑模式下的悬停效果 */}

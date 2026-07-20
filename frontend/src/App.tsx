@@ -84,6 +84,7 @@ export default function App() {
   // 配置保存状态
   const [isConfigSaved, setIsConfigSaved] = useState(false);
   const [validationError, setValidationError] = useState<string | null>(null);
+  const [editMode, setEditMode] = useState<'obstacle' | 'start' | 'goal'>('obstacle');
 
   const totalStepsRef = useRef(0);
 
@@ -195,7 +196,6 @@ export default function App() {
 
   /** 手动编辑障碍物（点击右侧网格） */
   const handleToggleObstacle = useCallback((row: number, col: number) => {
-    // 手动编辑时取消已保存状态
     setIsConfigSaved(false);
     setValidationError(null);
 
@@ -212,6 +212,29 @@ export default function App() {
         obstacles: [...current, [row, col]],
       });
     }
+  }, [envConfig]);
+
+  /** 移动起点 */
+  const handleMoveStart = useCallback((row: number, col: number) => {
+    setIsConfigSaved(false);
+    setValidationError(null);
+    // 移除新位置上的障碍物（如果有）
+    setEnvConfig({
+      ...envConfig,
+      start: [row, col],
+      obstacles: envConfig.obstacles.filter(([r, c]) => !(r === row && c === col)),
+    });
+  }, [envConfig]);
+
+  /** 移动终点 */
+  const handleMoveGoal = useCallback((row: number, col: number) => {
+    setIsConfigSaved(false);
+    setValidationError(null);
+    setEnvConfig({
+      ...envConfig,
+      goal: [row, col],
+      obstacles: envConfig.obstacles.filter(([r, c]) => !(r === row && c === col)),
+    });
   }, [envConfig]);
 
   /** 重置 */
@@ -318,6 +341,8 @@ export default function App() {
               isConfigSaved={isConfigSaved}
               onSaveConfig={handleSaveConfig}
               validationError={validationError}
+              editMode={editMode}
+              onEditModeChange={setEditMode}
             />
           </div>
 
@@ -329,7 +354,10 @@ export default function App() {
               values={values}
               policy={policy}
               editable={!isRunning && status !== 'completed'}
+              editMode={editMode}
               onToggleObstacle={handleToggleObstacle}
+              onMoveStart={handleMoveStart}
+              onMoveGoal={handleMoveGoal}
               title={
                 isRunning
                   ? `实时策略 · ${

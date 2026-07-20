@@ -15,6 +15,9 @@ interface ConfigPanelProps {
   onSaveConfig: () => void;
   /** 路径验证错误消息 */
   validationError: string | null;
+  /** 编辑模式 */
+  editMode: 'obstacle' | 'start' | 'goal';
+  onEditModeChange: (mode: 'obstacle' | 'start' | 'goal') => void;
 }
 
 /** 预设障碍物配置（原始模板） */
@@ -80,6 +83,8 @@ export default function ConfigPanel({
   isConfigSaved,
   onSaveConfig,
   validationError,
+  editMode,
+  onEditModeChange,
 }: ConfigPanelProps) {
   const [algorithms, setAlgorithms] = useState<AlgorithmInfo[]>([]);
   const [showAdvanced, setShowAdvanced] = useState(false);
@@ -217,6 +222,31 @@ export default function ConfigPanel({
           <span className="text-xs text-gray-500">
             障碍物: {envConfig.obstacles.length} 个
           </span>
+        </div>
+      </div>
+
+      {/* 编辑模式切换 */}
+      <div>
+        <label className="block text-sm text-gray-500 mb-1">网格编辑模式</label>
+        <div className="flex gap-2">
+          {([
+            ['obstacle', '放置障碍物'],
+            ['start', '移动起点 S'],
+            ['goal', '移动终点 G'],
+          ] as const).map(([mode, label]) => (
+            <button
+              key={mode}
+              onClick={() => onEditModeChange(mode)}
+              disabled={disabled}
+              className={`flex-1 px-2 py-1.5 text-xs rounded-lg border transition-colors ${
+                editMode === mode
+                  ? 'bg-blue-500 text-white border-blue-500'
+                  : 'border-gray-300 hover:bg-gray-100 text-gray-600'
+              } disabled:opacity-50`}
+            >
+              {label}
+            </button>
+          ))}
         </div>
       </div>
 
